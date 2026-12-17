@@ -82,7 +82,7 @@ describe("Sonar workflow secret boundary", () => {
       "Type-check",
       "Test with coverage",
       "Build",
-      "Check for SonarQube Cloud token",
+      "Authenticate to SonarQube Cloud with OIDC",
       "Scan and wait for the quality gate",
     ];
 
@@ -92,12 +92,23 @@ describe("Sonar workflow secret boundary", () => {
       );
     }
 
-    expect(workflowStep("Check for SonarQube Cloud token")).toContain(
-      'if [ -z "$SONAR_TOKEN" ]',
+    const auth = workflowStep("Authenticate to SonarQube Cloud with OIDC");
+    expect(auth).toContain(
+      "uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad",
     );
-    expect(workflowStep("Scan and wait for the quality gate")).toContain(
-      "-Dsonar.qualitygate.wait=true",
+    expect(workflow).toContain("id-token: write");
+    expect(workflow).not.toContain("secrets.SONAR_TOKEN");
+    const stepNames = [...workflow.matchAll(/^ {6}- name: (.+)$/gm)].map(
+      (match) => match[1],
     );
+    expect(stepNames.indexOf("Scan and wait for the quality gate")).toBe(
+      stepNames.indexOf("Authenticate to SonarQube Cloud with OIDC") + 1,
+    );
+    const scan = workflowStep("Scan and wait for the quality gate");
+    expect(scan).toContain(
+      "SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}",
+    );
+    expect(scan).toContain("-Dsonar.qualitygate.wait=true");
   });
 });
 
