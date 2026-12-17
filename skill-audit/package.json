@@ -1,6 +1,6 @@
 {
   "name": "@hungpg/skill-audit",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "private": true,
   "description": "Security auditing CLI for AI agent skills with PII detection and optional compliance heuristics",
   "type": "module",
@@ -59,12 +59,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nfma/skill-audit.git"
+    "url": "git+https://github.com/nfma-org/skill-audit.git"
   },
   "bugs": {
-    "url": "https://github.com/nfma/skill-audit/issues"
+    "url": "https://github.com/nfma-org/skill-audit/issues"
   },
-  "homepage": "https://github.com/nfma/skill-audit#readme",
+  "homepage": "https://github.com/nfma-org/skill-audit#readme",
   "dependencies": {
     "commander": "^15.0.0",
     "gray-matter": "^4.0.3",

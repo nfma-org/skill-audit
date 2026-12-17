@@ -7,7 +7,7 @@ release. This fork is distributed from GitHub and is not published to npm.
 
 ## Reporting a Vulnerability
 
-Use GitHub's private security advisory flow for `nfma/skill-audit`. Do not open
+Use GitHub's private security advisory flow for `nfma-org/skill-audit`. Do not open
 a public issue containing exploit details, secrets, personal data, or a malicious
 skill payload. Include the affected commit or release, impact, reachable input,
 and a minimal reproduction when safe.

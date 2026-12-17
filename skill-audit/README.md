@@ -17,9 +17,9 @@ Security auditing CLI for AI agent skills.
 ### Install the executable
 
 ```bash
-version=v0.10.2
+version=v0.10.3
 gh release download "$version" \
-  --repo nfma/skill-audit \
+  --repo nfma-org/skill-audit \
   --pattern "skill-audit-$version.mjs" \
   --pattern "skill-audit-$version.mjs.sha256"
 shasum -a 256 -c "skill-audit-$version.mjs.sha256"
@@ -48,12 +48,12 @@ provenance with `gh attestation verify` against the pinned repository.
 
 ```bash
 # Install the nested skill documentation from this GitHub fork.
-npx skills add nfma/skill-audit --skill skill-audit -g -y
+npx skills add nfma-org/skill-audit --skill skill-audit -g -y
 ```
 
 > ⚠️ **Important**: The skills CLI expects `owner/repo` format, not npm scoped packages.
 >
-> - ✅ Correct: `nfma/skill-audit`
+> - ✅ Correct: `nfma-org/skill-audit`
 > - ❌ Incorrect: `@hungpg/skill-audit`
 
 Agent harnesses need the ordinary `SKILL.md` and `references/` files; they

@@ -36,13 +36,13 @@ Before installing a third-party skill, you need to know:
 ## Quick Start
 
 v0.10.0 and v0.10.1 were tagged and built but never published; release-workflow
-defects were caught before publication. Use v0.10.2.
+defects were caught before publication. Use v0.10.3.
 
 ```bash
 # Download the immutable Node 24 executable and its checksum
-version=v0.10.2
+version=v0.10.3
 gh release download "$version" \
-  --repo nfma/skill-audit \
+  --repo nfma-org/skill-audit \
   --pattern "skill-audit-$version.mjs" \
   --pattern "skill-audit-$version.mjs.sha256"
 shasum -a 256 -c "skill-audit-$version.mjs.sha256"
@@ -190,14 +190,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=v0.10.2
-          gh release download "$version" --repo nfma/skill-audit \
+          version=v0.10.3
+          gh release download "$version" --repo nfma-org/skill-audit \
             --pattern "skill-audit-$version.mjs" \
             --pattern "skill-audit-$version.mjs.sha256" \
             --dir "$RUNNER_TEMP/skill-audit"
           cd "$RUNNER_TEMP/skill-audit"
           shasum -a 256 -c "skill-audit-$version.mjs.sha256"
-      - run: node "$RUNNER_TEMP/skill-audit/skill-audit-v0.10.2.mjs" -g -t 3.0 --json > results.json
+      - run: node "$RUNNER_TEMP/skill-audit/skill-audit-v0.10.3.mjs" -g -t 3.0 --json > results.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: audit-results

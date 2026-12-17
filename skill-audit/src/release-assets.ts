@@ -36,7 +36,7 @@ export interface ReleaseDescriptor {
   schemaVersion: 1;
   version: string;
   tag: string;
-  sourceRepository: "nfma/skill-audit";
+  sourceRepository: "nfma-org/skill-audit";
   sourceCommit: string;
   buildWorkflow: string;
   minimumNode: "24.0.0";
@@ -293,7 +293,7 @@ export function createReleaseDescriptor(input: {
     schemaVersion: RELEASE_SCHEMA_VERSION,
     version: input.version,
     tag,
-    sourceRepository: "nfma/skill-audit",
+    sourceRepository: "nfma-org/skill-audit",
     sourceCommit: input.sourceCommit,
     buildWorkflow: `.github/workflows/release.yml@${input.sourceCommit}`,
     minimumNode: RELEASE_MINIMUM_NODE,
@@ -317,7 +317,7 @@ export function assertReleaseDescriptor(
   const descriptor = value as Partial<ReleaseDescriptor>;
   if (
     descriptor.schemaVersion !== RELEASE_SCHEMA_VERSION ||
-    descriptor.sourceRepository !== "nfma/skill-audit" ||
+    descriptor.sourceRepository !== "nfma-org/skill-audit" ||
     descriptor.minimumNode !== RELEASE_MINIMUM_NODE ||
     !descriptor.executable ||
     !descriptor.documentation
