@@ -118,6 +118,9 @@ jobs:
       - name: Validate workflow syntax
         run: actionlint
 
+      - name: Test Dependabot alert handling
+        run: uv run --no-project --no-build --with pyyaml==6.0.5 python tests/test_dependency_audit.py
+
       - name: Audit workflow security
         env:
           GH_TOKEN: ${{ github.token }}
