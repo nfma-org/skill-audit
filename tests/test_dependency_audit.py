@@ -3,9 +3,9 @@ from __future__ import annotations
 import os
 import subprocess
 import unittest
+from itertools import takewhile
 from pathlib import Path
-
-import yaml
+from textwrap import dedent
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/dependency-audit.yml"
 ALERT = '[{"dependency":{"package":{"name":"example"}}}]'
@@ -21,14 +21,21 @@ sleep() { echo "delay $1"; }
 """
 
 
+def alert_script() -> str:
+    # Exercise the literal Bash block without installing a YAML parser in CI.
+    step = WORKFLOW.read_text(encoding="utf-8").split(
+        "      - name: Require no open Dependabot alerts\n", 1
+    )[1]
+    block = step.split("        run: |\n", 1)[1].splitlines(keepends=True)
+    return dedent("".join(takewhile(lambda line: not line.strip() or line.startswith("          "), block)))
+
+
 class DependabotAuditTests(unittest.TestCase):
     def run_check(
         self, event: str, *responses: str, configured: bool = True
     ) -> subprocess.CompletedProcess[str]:
-        job = yaml.safe_load(WORKFLOW.read_text())["jobs"]["dependabot-alerts"]
-        step = next(s for s in job["steps"] if s["name"] == "Require no open Dependabot alerts")
         return subprocess.run(
-            ["/bin/bash", "--noprofile", "--norc", "-c", STUBS + step["run"]],
+            ["/bin/bash", "--noprofile", "--norc", "-c", STUBS + alert_script()],
             env={
                 "PATH": os.environ["PATH"],
                 "GH_TOKEN": "fixture" if configured else "",
