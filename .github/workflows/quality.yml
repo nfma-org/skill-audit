@@ -119,7 +119,7 @@ jobs:
         run: actionlint
 
       - name: Test Dependabot alert handling
-        run: uv run --no-project --no-build --with pyyaml==6.0.5 python tests/test_dependency_audit.py
+        run: python3 tests/test_dependency_audit.py
 
       - name: Audit workflow security
         env:
